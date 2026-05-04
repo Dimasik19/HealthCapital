@@ -1,0 +1,195 @@
+/* ===== Parchment + Pencil Theme ===== */
+
+:root {
+  --parchment: #f5e6c8;
+  --parchment-light: #faf3e6;
+  --parchment-dark: #e8d5b0;
+  --parchment-darker: #d4bc8e;
+  --ink: #3d2b1f;
+  --ink-light: #6b5344;
+  --ink-muted: #8b7355;
+  --ink-faint: #b09a7a;
+  --ink-ghost: #c8b89a;
+  --pencil: #5a4a3a;
+  --pencil-light: #7a6a5a;
+  --accent-green: #4a7c59;
+  --accent-green-bg: rgba(74, 124, 89, 0.12);
+  --accent-green-border: rgba(74, 124, 89, 0.3);
+  --accent-red: #8b3a3a;
+  --accent-red-bg: rgba(139, 58, 58, 0.12);
+  --accent-red-border: rgba(139, 58, 58, 0.3);
+  --accent-amber: #8b6914;
+  --accent-amber-bg: rgba(139, 105, 20, 0.12);
+  --accent-amber-border: rgba(139, 105, 20, 0.3);
+  --card-bg: rgba(255, 250, 240, 0.65);
+  --card-border: rgba(139, 115, 85, 0.25);
+  --card-shadow: 0 2px 16px rgba(100, 70, 30, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: 'Manrope', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.42;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+h1, h2, h3, .heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* SVG filter for pencil-sketch effect on charts */
+.sketch-filter {
+  filter: url(#pencil-sketch);
+}
+
+/* ===== Pencil-style Recharts overrides ===== */
+
+.pencil-chart .recharts-cartesian-grid line {
+  stroke: var(--ink-ghost);
+  stroke-width: 0.5;
+  stroke-dasharray: 6 4;
+}
+
+.pencil-chart .recharts-cartesian-axis-line {
+  stroke: var(--pencil-light);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+
+.pencil-chart .recharts-cartesian-axis-tick-line {
+  stroke: var(--pencil-light);
+  stroke-width: 0.8;
+}
+
+.pencil-chart .recharts-cartesian-axis-tick text,
+.pencil-chart .recharts-label {
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif !important;
+  fill: var(--ink-muted) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+}
+
+.marker-chart .recharts-yAxis .recharts-cartesian-axis-tick text {
+  font-size: 9px !important;
+}
+
+.pencil-chart .recharts-line .recharts-curve {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pencil-chart .recharts-dot {
+  filter: none;
+}
+
+.pencil-chart .recharts-reference-area rect {
+  rx: 2;
+}
+
+.pencil-chart .recharts-tooltip-wrapper .recharts-default-tooltip {
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 12px !important;
+}
+
+.pencil-chart:focus,
+.pencil-chart:focus-visible,
+.pencil-chart *:focus,
+.pencil-chart *:focus-visible,
+.pencil-chart .recharts-wrapper:focus,
+.pencil-chart .recharts-surface:focus {
+  outline: none;
+}
+
+/* Bar chart pencil style */
+.pencil-chart .recharts-bar-rectangle rect {
+  rx: 3;
+  ry: 3;
+}
+
+/* ===== Scrollbar styling ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--parchment-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-ghost);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-faint);
+}
+
+/* ===== Select/input parchment style ===== */
+select, input {
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 13px !important;
+}
+
+select option {
+  background: var(--parchment-light);
+  color: var(--ink);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: sepia(0.5) brightness(0.8);
+}
+
+/* ===== Parchment paper background ===== */
+.parchment-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-conic-gradient(var(--parchment) 0% 25%, transparent 0% 50%) 0 0 / 3px 3px,
+    radial-gradient(ellipse at 30% 20%, rgba(210, 180, 140, 0.3), transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(180, 155, 110, 0.25), transparent 60%),
+    linear-gradient(to bottom, var(--parchment-light) 0%, var(--parchment) 15%, var(--parchment) 85%, var(--parchment-dark) 100%);
+  background-color: var(--parchment);
+}
+
+.parchment-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 45%, rgba(160, 130, 80, 0.08), transparent 25%),
+    radial-gradient(circle at 85% 25%, rgba(140, 115, 70, 0.06), transparent 20%),
+    radial-gradient(circle at 50% 90%, rgba(150, 120, 75, 0.07), transparent 30%);
+  pointer-events: none;
+}
+
+.parchment-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(to right,
+    var(--parchment-darker),
+    var(--parchment-dark) 20%,
+    var(--parchment-darker) 40%,
+    var(--parchment-dark) 60%,
+    var(--parchment-darker) 80%,
+    var(--parchment-dark)
+  );
+  pointer-events: none;
+}
+
+/* ===== Accordion transition ===== */
+.accordion-content {
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s ease;
+}
